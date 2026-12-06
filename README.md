@@ -148,7 +148,10 @@ ChatGPT drafted the implementation, tests, research comparison and README, ran t
 
 The revised version includes `tests/test_stress.py`: 17 regression/adversarial question types and eight sample question types on each of five separately generated handbooks. The full local suite passed 158 tests. The public API and generated files were not changed. The extra intent rules are deliberately narrow; unfamiliar paraphrases or unsupported situations may still require HR. The local results do not establish official hidden-test accuracy.
 
-ChatGPT also conducted this later stress-test review, wrote the additional regression tests and revised the retrieval and shared-question handling. Review and understand these changes before recording the demonstration; add any verification or changes you personally perform to this AI-use note.
 
 ### Manual CLI follow-up
 The user's Windows CLI verification exposed four paraphrase gaps despite the earlier 158 passing tests. ChatGPT revised the plural weekday and grade matching, leave abbreviation handling and shared entitlement splitting, and added four regression cases across five generated handbooks (20 additional checks). The revised local suite passed 178 tests. This is not a guarantee of official hidden-test results.
+
+### Personal verification
+
+I personally executed the assistant and its automated tests on my Windows laptop using VS Code. I manually tested policy questions, exceptions, abbreviations, unsupported requests and prompt injection attempts. My manual testing identified four retrieval issues, which were subsequently corrected with ChatGPT's assistance. I retested the revised implementation and verified that all 178 automated tests passed in 0.70 seconds and that the previously failing questions returned the expected policy information.
